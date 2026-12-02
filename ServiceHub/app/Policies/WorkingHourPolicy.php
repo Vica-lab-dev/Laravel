@@ -45,7 +45,7 @@ class WorkingHourPolicy
      */
     public function delete(User $user, WorkingHour $workingHour): bool
     {
-        return false;
+        return $user->provider?->id === $workingHour->provider_id;
     }
 
     /**
