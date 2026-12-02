@@ -21,7 +21,7 @@ class WorkingHourPolicy
      */
     public function view(User $user, WorkingHour $workingHour): bool
     {
-        return false;
+        return true;
     }
 
     /**
