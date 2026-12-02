@@ -34,7 +34,7 @@ class WorkingHourController extends Controller
 
         $workingHour = $request->user()->provider->workingHours()->create($data);
 
-        return response()->json($workingHour);
+        return response()->json($workingHour,201);
     }
 
     public function update(WorkingHour $workingHour, StoreWorkingHourRequest $request)
