@@ -17,4 +17,11 @@ class WorkingHourController extends Controller
 
         return response()->json($workingHours);
     }
+
+    public function show(WorkingHour $workingHour)
+    {
+        Gate::authorize("view", $workingHour);
+
+        return response()->json($workingHour);
+    }
 }
