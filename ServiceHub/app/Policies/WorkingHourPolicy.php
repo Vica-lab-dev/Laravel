@@ -23,11 +23,6 @@ class WorkingHourPolicy
         return $user->provider()->exists();
     }
 
-    public function update(User $user, WorkingHour $workingHour): bool
-    {
-        return $user->provider?->id === $workingHour->provider_id;
-    }
-
     public function delete(User $user, WorkingHour $workingHour): bool
     {
         return $user->provider?->id === $workingHour->provider_id;

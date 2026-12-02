@@ -36,11 +36,4 @@ class WorkingHourController extends Controller
 
         return response()->json($workingHour,201);
     }
-
-    public function update(WorkingHour $workingHour, StoreWorkingHourRequest $request)
-    {
-        Gate::authorize("update", $workingHour);
-
-
-    }
 }
