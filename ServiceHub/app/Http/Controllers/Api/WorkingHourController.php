@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\WorkingHourRequest;
+use App\Http\Requests\StoreWorkingHourRequest;
 use App\Models\WorkingHour;
 use App\Policies\WorkingHourPolicy;
 use Illuminate\Support\Facades\Gate;
@@ -26,7 +26,7 @@ class WorkingHourController extends Controller
         return response()->json($workingHour);
     }
 
-    public function store(WorkingHourRequest $request)
+    public function store(StoreWorkingHourRequest $request)
     {
         Gate::authorize("create", WorkingHour::class);
 
@@ -35,5 +35,12 @@ class WorkingHourController extends Controller
         $workingHour = $request->user()->provider->workingHours()->create($data);
 
         return response()->json($workingHour);
+    }
+
+    public function update(WorkingHour $workingHour, StoreWorkingHourRequest $request)
+    {
+        Gate::authorize("update", $workingHour);
+
+
     }
 }

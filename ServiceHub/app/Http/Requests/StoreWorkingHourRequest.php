@@ -7,7 +7,7 @@ use Illuminate\Validation\Rules\Enum;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class WorkingHourRequest extends FormRequest
+class StoreWorkingHourRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.
