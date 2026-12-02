@@ -37,7 +37,7 @@ class WorkingHourPolicy
      */
     public function update(User $user, WorkingHour $workingHour): bool
     {
-        return false;
+        return $user->provider?->id === $workingHour->provider_id;
     }
 
     /**
