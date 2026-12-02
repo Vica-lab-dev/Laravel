@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ProviderController;
 use App\Http\Controllers\Api\ServiceController;
+use App\Http\Controllers\Api\WorkingHourController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -43,4 +44,11 @@ Route::middleware("auth:sanctum")->name("service.")->controller(ServiceControlle
     Route::post("/services", "store")->name("store");
     Route::patch("/services/{service}", "update")->name("update");
     Route::delete("/services/{service}", "destroy")->name("destroy");
+});
+
+Route::middleware("auth:sanctum")->name("working-hour.")->controller(WorkingHourController::class)->group(function () {
+    Route::get("/working-hours", "index")->name("index");
+    Route::get("/working-hours/{workingHour}", "show")->name("show");
+    Route::post("/working-hours", "store")->name("store");
+    Route::delete("/working-hours/{workingHour}", "destroy")->name("destroy");
 });
