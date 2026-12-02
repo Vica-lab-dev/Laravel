@@ -36,4 +36,11 @@ class WorkingHourController extends Controller
 
         return response()->json($workingHour,201);
     }
+
+    public function destroy(WorkingHour $workingHour)
+    {
+        Gate::authorize("delete", $workingHour);
+
+        $workingHour->delete();
+    }
 }
