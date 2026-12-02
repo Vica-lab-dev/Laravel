@@ -22,4 +22,27 @@ class WorkingHourRequest extends FormRequest
             "end_time" => "required|date_format:H:i|after:start_time",
         ];
     }
+
+    public function after(): array
+    {
+        return [
+            function ($validator) {
+                if ($validator->errors()->any()) {
+                    return;
+                }
+
+                $existingHours = $this->user()
+                    ->provider
+                    ->workingHours()
+                    ->where("day", $this->input("day"))
+                    ->get();
+
+                foreach ($existingHours as $hour) {
+                    if ($this->input("start_time") < $hour->end_time && $this->input("end_time") > $hour->start_time) {
+                        $validator->errors()->add("The selected time interval overlaps with an existing working hour.");
+                    }
+                }
+            }
+        ];
+    }
 }
