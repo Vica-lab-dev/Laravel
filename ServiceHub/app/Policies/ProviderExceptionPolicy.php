@@ -37,7 +37,7 @@ class ProviderExceptionPolicy
      */
     public function update(User $user, ProviderException $providerException): bool
     {
-        return false;
+        return $user->provider?->id === $providerException->provider_id;
     }
 
     /**
