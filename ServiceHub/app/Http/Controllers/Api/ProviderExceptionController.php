@@ -17,4 +17,11 @@ class ProviderExceptionController extends Controller
 
         return response()->json($providerExceptions);
     }
+
+    public function show(ProviderException $providerException)
+    {
+        Gate::authorize("view", $providerException);
+
+        return response()->json($providerException);
+    }
 }
