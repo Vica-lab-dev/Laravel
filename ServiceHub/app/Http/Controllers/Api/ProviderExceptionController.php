@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\ProviderException;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+
+class ProviderExceptionController extends Controller
+{
+    public function index()
+    {
+        Gate::authorize("viewAny", ProviderException::class);
+
+        $providerExceptions = ProviderException::all();
+
+        return response()->json($providerExceptions);
+    }
+}
