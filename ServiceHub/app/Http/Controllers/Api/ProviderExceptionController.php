@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreProviderException;
 use App\Models\ProviderException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -23,5 +24,19 @@ class ProviderExceptionController extends Controller
         Gate::authorize("view", $providerException);
 
         return response()->json($providerException);
+    }
+
+    public function store(StoreProviderException $request)
+    {
+        Gate::authorize("create", ProviderException::class);
+
+        $data = $request->validated();
+
+        $providerException = $request->user()->provider->providerExceptions()->create($data);
+
+        return response()->json([
+            "message" => "ProviderException created",
+            "providerException" => $providerException,
+        ]);
     }
 }
