@@ -45,7 +45,7 @@ class ProviderExceptionPolicy
      */
     public function delete(User $user, ProviderException $providerException): bool
     {
-        return false;
+        return $user->provider->id === $providerException->provider_id;
     }
 
     /**
