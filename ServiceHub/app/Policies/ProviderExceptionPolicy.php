@@ -21,7 +21,7 @@ class ProviderExceptionPolicy
      */
     public function view(User $user, ProviderException $providerException): bool
     {
-        return false;
+        return true;
     }
 
     /**
