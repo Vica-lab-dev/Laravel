@@ -58,4 +58,5 @@ Route::middleware("auth:sanctum")->name("provider-exception.")->controller(Provi
    Route::get("/provider-exceptions", "index")->name("index");
    Route::get("/provider-exceptions/{providerException}", "show")->name("show");
    Route::post("/provider-exceptions", "store")->name("store");
+   Route::delete("/provider-exceptions/{providerException}", "destroy")->name("destroy");
 });
