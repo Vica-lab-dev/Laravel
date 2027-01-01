@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ProviderController;
+use App\Http\Controllers\Api\ProviderExceptionController;
 use App\Http\Controllers\Api\ServiceController;
 use App\Http\Controllers\Api\WorkingHourController;
 use App\Http\Controllers\AuthController;
@@ -51,4 +52,8 @@ Route::middleware("auth:sanctum")->name("working-hour.")->controller(WorkingHour
     Route::get("/working-hours/{workingHour}", "show")->name("show");
     Route::post("/working-hours", "store")->name("store");
     Route::delete("/working-hours/{workingHour}", "destroy")->name("destroy");
+});
+
+Route::middleware("auth:sanctum")->name("provider-exception.")->controller(ProviderExceptionController::class)->group(function () {
+   Route::get("/provider-exceptions", "index")->name("index");
 });
