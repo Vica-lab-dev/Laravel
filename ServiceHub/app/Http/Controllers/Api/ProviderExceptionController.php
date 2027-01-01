@@ -39,4 +39,13 @@ class ProviderExceptionController extends Controller
             "providerException" => $providerException,
         ]);
     }
+
+    public function destroy(ProviderException $providerException)
+    {
+        Gate::authorize("delete", $providerException);
+
+        $providerException->delete();
+
+        return response()->noContent();
+    }
 }
