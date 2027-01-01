@@ -32,7 +32,7 @@ class ProviderExceptionController extends Controller
 
         $data = $request->validated();
 
-        $providerException = $request->user()->provider->providerExceptions()->create($data);
+        $providerException = $request->user()->provider->exceptions()->create($data);
 
         return response()->json([
             "message" => "ProviderException created",

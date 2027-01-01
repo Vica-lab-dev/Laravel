@@ -31,7 +31,7 @@ class StoreProviderException extends FormRequest
 
                 $existingException = $this->user()
                     ->provider
-                    ->providerExceptions()
+                    ->exceptions()
                     ->where("exception_date", $this->input("exception_date"))
                     ->get();
 
