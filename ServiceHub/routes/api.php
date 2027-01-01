@@ -56,4 +56,5 @@ Route::middleware("auth:sanctum")->name("working-hour.")->controller(WorkingHour
 
 Route::middleware("auth:sanctum")->name("provider-exception.")->controller(ProviderExceptionController::class)->group(function () {
    Route::get("/provider-exceptions", "index")->name("index");
+   Route::get("/provider-exceptions/{providerException}", "show")->name("show");
 });
