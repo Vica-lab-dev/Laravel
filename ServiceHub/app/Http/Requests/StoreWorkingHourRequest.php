@@ -39,7 +39,10 @@ class StoreWorkingHourRequest extends FormRequest
 
                 foreach ($existingHours as $hour) {
                     if ($this->input("start_time") < $hour->end_time && $this->input("end_time") > $hour->start_time) {
-                        $validator->errors()->add("The selected time interval overlaps with an existing working hour.");
+                        $validator->errors()->add(
+                            "start_time",
+                            "The selected time interval overlaps with an existing working hour."
+                        );
                     }
                 }
             }
